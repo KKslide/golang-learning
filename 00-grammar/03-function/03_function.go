@@ -133,6 +133,64 @@ func Add2(a int) func(b int) int {
 	}
 }
 
+func adder() func(int) int {
+	var x int
+	return func(d int) int {
+		fmt.Println("x=", x, "d=", d)
+		x += d
+		return x
+	}
+}
+
+func getSequence() func() int {
+	i := 0
+	return func() int {
+		i++
+		return i
+	}
+}
+
+/** ====================== **/
+
+/** =======part-5========= **/
+// 递归- -, 又是它
+func Factorial(n uint64) (result uint64) {
+	if n > 0 {
+		result = n * Factorial(n-1)
+		return result
+	}
+	return 1
+}
+
+// 经典递归应用, 斐波那契数列
+func fibonacci(n int) int {
+	if n < 2 {
+		return n
+	}
+	return fibonacci(n-2) + fibonacci(n-1)
+}
+
+/** ====================== **/
+
+/** =======part-6========= **/
+// &取址符  *解引符
+var some_var string = "some var"
+
+// the_pointer := &some_var
+// fmt.Println(the_pointer)
+func get_var(str *string) {
+	fmt.Println(*str)
+}
+
+func multiply(a, b int, res *int) {
+	*res = a * b // 这里直接操作外部变量
+}
+
+/** ====================== **/
+
+/** =======end========= **
+更多关于 defer, panic, recover 的概念和练习
+我看, 留到[接口]部分, 再好好学习补补吧
 /** ====================== **/
 
 func main() {
@@ -184,6 +242,66 @@ func main() {
 	fmt.Println("查看闭包函数Add:", Add()(2))
 	fmt.Println("查看闭包函数Add2:", Add2(3)(3))
 
+	// j := 5
+	// a := func() func() {
+	// 	i := 10
+	// 	return func() {
+	// 		fmt.Printf("i=%v, j=%v\n", i, j)
+	// 	}
+	// }()
+
+	// a()
+	// j = 10
+	// a()
+
+	var f = adder()
+	fmt.Println(f(1))
+	fmt.Println(f(2))
+	fmt.Println(f(3))
+
+	// —————————
+	nextNum := getSequence()
+	fmt.Printf("%v ", nextNum())
+	fmt.Printf("%v ", nextNum())
+	fmt.Printf("%v ", nextNum())
+
+	fmt.Printf("||| ")
+
+	nextNumber := getSequence()
+	fmt.Printf("%v ", nextNumber())
+	fmt.Printf("%v ", nextNumber())
+	fmt.Printf("%v ", nextNumber())
+
+	/** ====================== **/
+
+	/** =======part-5========= **/
+	// 递归
+	fmt.Println("\n 3的阶乘: ", Factorial(3))
+	fmt.Println("\n 4的阶乘: ", Factorial(4))
+	fmt.Println("\n 5的阶乘: ", Factorial(5))
+
+	i := 0
+	for range 10 {
+		fmt.Println("第", i, "个数:", fibonacci(i))
+		i++
+	}
+
+	/** ====================== **/
+
+	/** =======part-6========= **/
+	// &取址符  *解引符
+	get_var(&some_var)
+
+	init_num := 0
+	result_num := &init_num
+	multiply(2, 4, result_num) // 这里用取址符传递指针参数
+	fmt.Println("result: ", *result_num)
+
+	// panic("?????")
+	defer func() {
+		panic("1111")
+	}()
+	panic("2222")
 	/** ====================== **/
 }
 
